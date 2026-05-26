@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>丘成桐宇宙 · 梗词条知识库</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface2: #faf9f6;
+      --border: #e2ddd5;
+      --text: #1c1a17;
+      --text2: #5a5550;
+      --text3: #9a9590;
+      --accent: #1a3a5c;
+      --accent2: #2952a3;
+      --accent-light: #eaf0fb;
+      --red: #c0392b;
+      --red-light: #fdf0ee;
+      --gold: #b8860b;
+      --gold-light: #fdf8ed;
+      --green: #2d6a4f;
+      --green-light: #edf7f2;
+      --purple: #6b3fa0;
+      --purple-light: #f3eefb;
+      --orange: #d35400;
+      --orange-light: #fef4ec;
+      --shadow: 0 1px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+      --r: 8px;
+      --font: 'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+      --serif: 'Georgia','Noto Serif SC','SimSun',serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.7; }
+
+    /* ── Announcement bar ── */
+    .anno-bar {
+      background: var(--accent);
+      color: rgba(255,255,255,0.9);
+      font-size: 12px;
+      padding: 5px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .anno-bar a { color: #7eb8f7; text-decoration: none; margin-left: 14px; }
+    .anno-badge {
+      background: var(--red);
+      color: white;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 8px;
+      margin-right: 6px;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: var(--shadow);
+    }
+    .header-row {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 20px;
+      height: 58px;
+    }
+    .logo { text-decoration: none; display: flex; align-items: baseline; gap: 4px; }
+    .logo-main { font-size: 20px; font-weight: 900; color: var(--accent); font-family: var(--serif); letter-spacing: -0.02em; }
+    .logo-sub { font-size: 11px; color: var(--text3); letter-spacing: 0.06em; }
+
+    nav { display: flex; gap: 2px; flex: 1; overflow-x: auto; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      display: flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 6px;
+      text-decoration: none; color: var(--text2);
+      font-size: 13px; font-weight: 500;
+      white-space: nowrap; transition: all 0.15s;
+    }
+    nav a:hover { background: var(--accent-light); color: var(--accent2); }
+    nav a.active { background: var(--accent); color: white; }
+
+    .header-search {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 6px 14px;
+      min-width: 190px; transition: all 0.2s;
+    }
+    .header-search:focus-within { border-color: var(--accent2); box-shadow: 0 0 0 3px var(--accent-light); }
+    .header-search input {
+      border: none; background: transparent; outline: none;
+      font-size: 13px; color: var(--text); width: 100%; font-family: var(--font);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--accent);
+      background-image: linear-gradient(135deg, #0f2540 0%, #1a3a5c 50%, #1e3f6e 100%);
+      color: white;
+      padding: 48px 20px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.015) 40px,
+        rgba(255,255,255,0.015) 80px
+      );
+    }
+    .hero-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 40px; align-items: start; position: relative;
+    }
+    .hero-eyebrow {
+      font-size: 11px; letter-spacing: 0.12em; opacity: 0.5;
+      text-transform: uppercase; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: currentColor; }
+    .hero-name {
+      font-size: 52px; font-weight: 900; line-height: 1.05;
+      font-family: var(--serif); letter-spacing: -0.02em; margin-bottom: 6px;
+    }
+    .hero-name-en { font-size: 16px; font-weight: 300; opacity: 0.5; letter-spacing: 0.05em; }
+    .hero-tagline {
+      font-size: 16px; opacity: 0.75; margin: 14px 0 20px;
+      line-height: 1.7; max-width: 560px;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .hero-tag {
+      padding: 4px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(4px);
+    }
+    .hero-tag.red { background: rgba(192,57,43,0.4); border-color: rgba(192,57,43,0.6); }
+    .hero-tag.gold { background: rgba(184,134,11,0.35); border-color: rgba(184,134,11,0.6); }
+
+    .hero-stat-group { display: flex; flex-direction: column; gap: 12px; }
+    .stat-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 16px 20px; text-align: center;
+      min-width: 120px; backdrop-filter: blur(8px);
+    }
+    .stat-card .num { font-size: 30px; font-weight: 900; font-family: var(--serif); line-height: 1; }
+    .stat-card .num.gold-c { color: #f4c542; }
+    .stat-card .num.red-c { color: #ff7f6e; }
+    .stat-card .label { font-size: 11px; opacity: 0.55; margin-top: 4px; }
+
+    /* ── Search results overlay ── */
+    #search-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.4); z-index: 500;
+      backdrop-filter: blur(2px);
+    }
+    #search-overlay.on { display: block; }
+    #search-panel {
+      position: absolute; top: 70px; right: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; width: 420px; max-height: 480px;
+      overflow-y: auto; box-shadow: var(--shadow-md);
+    }
+    .s-item {
+      padding: 12px 18px; border-bottom: 1px solid var(--border);
+      cursor: pointer; transition: background 0.15s;
+    }
+    .s-item:hover { background: var(--accent-light); }
+    .s-item:last-child { border-bottom: none; }
+    .s-title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+    .s-excerpt { font-size: 12px; color: var(--text2); }
+    .s-cat { font-size: 10px; color: var(--text3); float: right; }
+
+    /* ── Page layout ── */
+    .page-wrap { max-width: 1140px; margin: 0 auto; padding: 32px 20px; display: grid; grid-template-columns: 1fr 280px; gap: 28px; }
+
+    /* ── Section headers ── */
+    .sh {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 18px; padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .sh h2 { font-size: 17px; font-weight: 700; font-family: var(--serif); }
+    .sh-badge {
+      font-size: 10px; font-weight: 700; padding: 2px 8px;
+      border-radius: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .sh-badge.red { background: var(--red-light); color: var(--red); }
+    .sh-badge.gold { background: var(--gold-light); color: var(--gold); }
+    .sh-badge.blue { background: var(--accent-light); color: var(--accent2); }
+    .sh-badge.purple { background: var(--purple-light); color: var(--purple); }
+    .sh-icon { font-size: 18px; }
+
+    section { margin-bottom: 36px; }
+
+    /* ── Meme Cards ── */
+    .meme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+
+    .meme-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r); overflow: hidden;
+      transition: all 0.2s; cursor: default;
+      position: relative;
+    }
+    .meme-card:hover { border-color: var(--accent2); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .meme-card-top {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meme-card-top.red { border-left: 4px solid var(--red); }
+    .meme-card-top.gold { border-left: 4px solid var(--gold); }
+    .meme-card-top.blue { border-left: 4px solid var(--accent2); }
+    .meme-card-top.purple { border-left: 4px solid var(--purple); }
+    .meme-card-top.orange { border-left: 4px solid var(--orange); }
+    .meme-card-top.green { border-left: 4px solid var(--green); }
+
+    .meme-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .meme-cat.red { color: var(--red); }
+    .meme-cat.gold { color: var(--gold); }
+    .meme-cat.blue { color: var(--accent2); }
+    .meme-cat.purple { color: var(--purple); }
+    .meme-cat.orange { color: var(--orange); }
+    .meme-cat.green { color: var(--green); }
+
+    .meme-title { font-size: 15px; font-weight: 700; line-height: 1.4; margin-bottom: 6px; }
+    .meme-title .cn-en { display: block; font-size: 11px; color: var(--text3); font-weight: 400; margin-top: 2px; }
+    .meme-desc { font-size: 13px; color: var(--text2); line-height: 1.65; }
+    .meme-card-bot {
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface2);
+    }
+    .meme-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px; padding: 2px 8px; border-radius: 10px;
+      background: var(--bg); color: var(--text2); border: 1px solid var(--border);
+    }
+    .heat { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--red); font-weight: 600; }
+
+    /* ── Quote cards ── */
+    .quote-grid { display: flex; flex-direction: column; gap: 12px; }
+
+    .quote-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 18px 22px;
+      position: relative; overflow: hidden; transition: all 0.2s;
+    }
+    .quote-card:hover { box-shadow: var(--shadow-md); border-color: var(--gold); }
+    .quote-card::before {
+      content: '"';
+      position: absolute; top: -4px; left: 12px;
+      font-size: 56px; color: var(--gold); opacity: 0.15;
+      font-family: serif; line-height: 1; pointer-events: none;
+    }
+    .quote-card.spicy::after {
+      content: '🔥 爆梗';
+      position: absolute; top: 12px; right: 14px;
+      font-size: 10px; font-weight: 700;
+      background: var(--red-light); color: var(--red);
+      padding: 2px 8px; border-radius: 10px;
+    }
+    .quote-card.hardline::after {
+      content: '🗡️ 硬话';
+      position: absolute; top: 12px; right: 14px;
+      font-size: 10px; font-weight: 700;
+      background: var(--purple-light); color: var(--purple);
+      padding: 2px 8px; border-radius: 10px;
+    }
+    .quote-card.wisdom::after {
+      content: '✨ 金句';
+      position: absolute; top: 12px; right: 14px;
+      font-size: 10px; font-weight: 700;
+      background: var(--gold-light); color: var(--gold);
+      padding: 2px 8px; border-radius: 10px;
+    }
+    .quote-text {
+      font-size: 15px; line-height: 1.85; color: var(--text);
+      font-family: var(--serif); margin-bottom: 10px; padding-right: 64px;
+    }
+    .quote-text strong { color: var(--red); }
+    .quote-meta { font-size: 11px; color: var(--text3); display: flex; gap: 14px; align-items: center; }
+    .quote-source { }
+    .quote-heat { color: var(--red); font-weight: 600; }
+
+    /* ── Drama / Controversy ── */
+    .drama-list { display: flex; flex-direction: column; gap: 14px; }
+    .drama-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r); overflow: hidden; transition: all 0.2s;
+    }
+    .drama-item:hover { box-shadow: var(--shadow-md); }
+    .drama-head {
+      padding: 14px 18px 12px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .drama-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+    .drama-info { flex: 1; }
+    .drama-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+    .drama-title { font-size: 15px; font-weight: 700; }
+    .drama-year { font-size: 11px; color: var(--text3); }
+    .drama-level {
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+    }
+    .drama-level.s { background: #fde8e8; color: #c0392b; }
+    .drama-level.a { background: var(--orange-light); color: var(--orange); }
+    .drama-level.b { background: var(--gold-light); color: var(--gold); }
+    .drama-desc { font-size: 13px; color: var(--text2); line-height: 1.65; }
+    .drama-body {
+      padding: 0 18px 14px 18px;
+      border-top: 1px dashed var(--border);
+      margin-top: 4px;
+    }
+    .drama-body summary {
+      cursor: pointer; font-size: 12px; font-weight: 600;
+      color: var(--accent2); padding: 8px 0 4px;
+      list-style: none; display: flex; align-items: center; gap: 4px;
+    }
+    .drama-body summary::before { content: '▶'; font-size: 9px; }
+    details[open] summary::before { content: '▼'; }
+    .drama-detail { font-size: 13px; color: var(--text2); line-height: 1.7; margin-top: 8px; }
+    .drama-detail p { margin-bottom: 8px; }
+    .drama-verdict {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 8px; padding: 6px 12px;
+      border-radius: 6px; font-size: 12px; font-weight: 600;
+    }
+    .drama-verdict.draw { background: var(--gold-light); color: var(--gold); }
+    .drama-verdict.yau { background: var(--green-light); color: var(--green); }
+    .drama-verdict.complex { background: var(--purple-light); color: var(--purple); }
+
+    /* ── Target list (炮轰对象) ── */
+    .target-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .target-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 16px; transition: all 0.2s;
+    }
+    .target-card:hover { box-shadow: var(--shadow); border-color: var(--red); }
+    .target-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .target-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0; font-weight: 700;
+    }
+    .target-avatar.red { background: var(--red-light); color: var(--red); }
+    .target-avatar.gold { background: var(--gold-light); color: var(--gold); }
+    .target-avatar.orange { background: var(--orange-light); color: var(--orange); }
+    .target-avatar.blue { background: var(--accent-light); color: var(--accent2); }
+    .target-name { font-weight: 700; font-size: 14px; line-height: 1.3; }
+    .target-subtitle { font-size: 11px; color: var(--text3); }
+    .target-desc { font-size: 12px; color: var(--text2); line-height: 1.6; margin-bottom: 10px; }
+    .target-sample {
+      background: var(--red-light); border-left: 3px solid var(--red);
+      padding: 7px 10px; border-radius: 0 4px 4px 0;
+      font-size: 12px; color: var(--red); line-height: 1.5; font-style: italic;
+    }
+    .target-intensity {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 11px; color: var(--text3); margin-top: 8px;
+    }
+    .dots { display: flex; gap: 2px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+    .dot.on { background: var(--red); }
+
+    /* ── People network ── */
+    .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .person-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;
+      transition: all 0.15s;
+    }
+    .person-card:hover { box-shadow: var(--shadow); }
+    .person-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; flex-shrink: 0;
+    }
+    .person-avatar.ally { background: var(--green-light); color: var(--green); }
+    .person-avatar.enemy { background: var(--red-light); color: var(--red); }
+    .person-avatar.student { background: var(--accent-light); color: var(--accent2); }
+    .person-avatar.mentor { background: var(--gold-light); color: var(--gold); }
+    .person-avatar.neutral { background: var(--bg); color: var(--text2); }
+    .person-rel {
+      font-size: 9px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; margin-bottom: 2px;
+    }
+    .person-rel.ally { color: var(--green); }
+    .person-rel.enemy { color: var(--red); }
+    .person-rel.student { color: var(--accent2); }
+    .person-rel.mentor { color: var(--gold); }
+    .person-rel.neutral { color: var(--text3); }
+    .person-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .person-note { font-size: 11px; color: var(--text2); line-height: 1.5; }
+
+    /* ── Timeline (minimal) ── */
+    .mini-timeline { position: relative; padding-left: 22px; }
+    .mini-timeline::before {
+      content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px;
+      width: 2px; background: var(--border);
+    }
+    .mt-item {
+      position: relative; margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 10px 14px; transition: all 0.15s;
+    }
+    .mt-item:hover { border-color: var(--accent2); }
+    .mt-item::before {
+      content: ''; position: absolute; left: -18px; top: 14px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--border); border: 2px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--border);
+    }
+    .mt-item.hot::before { background: var(--red); box-shadow: 0 0 0 2px var(--red); }
+    .mt-item.gold::before { background: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+    .mt-year { font-size: 11px; font-weight: 700; color: var(--accent2); margin-bottom: 2px; }
+    .mt-item.hot .mt-year { color: var(--red); }
+    .mt-item.gold .mt-year { color: var(--gold); }
+    .mt-event { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+    .mt-note { font-size: 12px; color: var(--text2); }
+
+    /* ── Sidebar ── */
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+    .sb-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
+    }
+    .sb-card-head {
+      background: var(--surface2); border-bottom: 1px solid var(--border);
+      padding: 10px 16px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--text2);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .sb-card-body { padding: 14px 16px; }
+
+    .info-row {
+      display: flex; gap: 8px; padding: 5px 0;
+      border-bottom: 1px solid var(--bg); font-size: 12px;
+    }
+    .info-row .k { color: var(--text3); min-width: 56px; flex-shrink: 0; }
+    .info-row .v { color: var(--text); font-weight: 500; }
+
+    .award-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid var(--bg); font-size: 12px;
+    }
+    .award-row .ico { font-size: 18px; }
+    .award-row .aw-name { font-weight: 600; line-height: 1.4; }
+    .award-row .aw-year { font-size: 10px; color: var(--text3); }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cloud-tag {
+      padding: 4px 10px; border-radius: 14px; font-size: 12px; font-weight: 500;
+      border: 1.5px solid; cursor: default; transition: all 0.15s;
+    }
+    .cloud-tag:hover { transform: scale(1.05); }
+    .cloud-tag.s1 { border-color: #c0392b; color: #c0392b; }
+    .cloud-tag.s1:hover { background: var(--red-light); }
+    .cloud-tag.s2 { border-color: var(--gold); color: var(--gold); }
+    .cloud-tag.s2:hover { background: var(--gold-light); }
+    .cloud-tag.s3 { border-color: var(--accent2); color: var(--accent2); }
+    .cloud-tag.s3:hover { background: var(--accent-light); }
+    .cloud-tag.s4 { border-color: var(--purple); color: var(--purple); }
+    .cloud-tag.s4:hover { background: var(--purple-light); }
+    .cloud-tag.s5 { border-color: var(--green); color: var(--green); }
+    .cloud-tag.s5:hover { background: var(--green-light); }
+
+    .fun-fact {
+      background: var(--gold-light); border: 1px solid #e8d5a0;
+      border-radius: var(--r); padding: 14px 16px; font-size: 13px;
+      color: #5a3e0a; line-height: 1.7;
+    }
+    .fun-fact strong { color: #7a5010; }
+
+    /* ── Hall of Flame (语录 top) ── */
+    .hof {
+      background: linear-gradient(135deg, #1c0a0a, #2d1010);
+      color: white; border-radius: var(--r); padding: 20px;
+      margin-bottom: 14px; position: relative; overflow: hidden;
+    }
+    .hof::before {
+      content: '🔥'; position: absolute; right: -8px; top: -8px;
+      font-size: 80px; opacity: 0.07; line-height: 1;
+    }
+    .hof-label { font-size: 10px; letter-spacing: 0.12em; opacity: 0.5; text-transform: uppercase; margin-bottom: 10px; }
+    .hof-quote { font-size: 17px; font-family: var(--serif); line-height: 1.8; margin-bottom: 10px; }
+    .hof-quote em { color: #f4c542; font-style: normal; }
+    .hof-source { font-size: 11px; opacity: 0.45; }
+
+    /* ── Trivia ── */
+    .trivia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .trivia-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 16px; display: flex; gap: 12px; align-items: flex-start; transition: all 0.15s;
+    }
+    .trivia-card:hover { border-color: var(--accent2); box-shadow: var(--shadow); }
+    .trivia-num {
+      font-size: 28px; font-weight: 900; font-family: var(--serif);
+      color: var(--border); line-height: 1; flex-shrink: 0;
+    }
+    .trivia-text { font-size: 13px; color: var(--text2); line-height: 1.65; }
+    .trivia-text strong { color: var(--text); }
+
+    /* ── Footer ── */
+    footer {
+      background: #111; color: rgba(255,255,255,0.4); text-align: center;
+      padding: 28px 20px; font-size: 12px; line-height: 2;
+    }
+    footer .ft { font-family: var(--serif); font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin: 0 8px; }
+
+    /* ── Yauifier Tool ── */
+    .yf-section {
+      background: linear-gradient(135deg, var(--accent) 0%, #1e3f6e 100%);
+      border-radius: var(--r); padding: 24px; margin-bottom: 36px;
+      position: relative; overflow: hidden;
+    }
+    .yf-section::before {
+      content: '⚡'; position: absolute; right: 16px; top: 8px;
+      font-size: 96px; opacity: 0.06; line-height: 1; pointer-events: none;
+    }
+    .yf-section .sh { border-bottom-color: rgba(255,255,255,0.15); margin-bottom: 16px; }
+    .yf-section .sh h2 { color: white; }
+    .yf-section .sh-badge { background: rgba(192,57,43,0.8); color: white; }
+    .yf-desc { font-size: 12px; color: rgba(255,255,255,0.55); margin-bottom: 16px; }
+    .yf-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .yf-col { display: flex; flex-direction: column; gap: 10px; }
+    .yf-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: rgba(255,255,255,0.45);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    #yf-input {
+      width: 100%; height: 160px; padding: 14px;
+      border: 1.5px solid rgba(255,255,255,0.15); border-radius: var(--r);
+      font-family: var(--font); font-size: 14px; line-height: 1.75;
+      background: rgba(0,0,0,0.25); color: rgba(255,255,255,0.9);
+      resize: vertical; transition: border-color 0.2s;
+    }
+    #yf-input::placeholder { color: rgba(255,255,255,0.25); }
+    #yf-input:focus { outline: none; border-color: rgba(255,255,255,0.4); background: rgba(0,0,0,0.3); }
+    .yf-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    #yf-btn {
+      padding: 9px 22px; background: white; color: var(--accent);
+      border: none; border-radius: 6px; cursor: pointer;
+      font-size: 14px; font-weight: 800; font-family: var(--font);
+      transition: all 0.15s; letter-spacing: 0.02em;
+    }
+    #yf-btn:hover { background: #f0f5ff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+    #yf-btn:active { transform: translateY(0); }
+    .yf-ghost {
+      padding: 9px 14px; background: transparent; color: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; cursor: pointer;
+      font-size: 13px; font-family: var(--font); transition: all 0.15s;
+    }
+    .yf-ghost:hover { background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.4); }
+    .yf-output {
+      height: 160px; overflow-y: auto; padding: 14px;
+      border: 1.5px solid rgba(255,255,255,0.15); border-radius: var(--r);
+      background: var(--surface); font-size: 13.5px; line-height: 1.9;
+      color: var(--text); flex: 1;
+    }
+    .yf-placeholder { color: var(--text3); font-size: 13px; text-align: center; padding: 20px 0; }
+    /* keyword annotation badges */
+    .yf-kw { position: relative; display: inline; }
+    .yf-badge {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 1px 5px; border-radius: 7px; margin-left: 2px;
+      vertical-align: middle; line-height: 1.7; cursor: help;
+      transition: all 0.15s;
+    }
+    .yf-badge:hover { transform: scale(1.1); }
+    .yf-badge.blue  { background: var(--accent-light);  color: var(--accent2); }
+    .yf-badge.red   { background: var(--red-light);     color: var(--red); }
+    .yf-badge.gold  { background: var(--gold-light);    color: var(--gold); }
+    .yf-badge.orange{ background: var(--orange-light);  color: var(--orange); }
+    .yf-badge.green { background: var(--green-light);   color: var(--green); }
+    .yf-badge.purple{ background: var(--purple-light);  color: var(--purple); }
+    /* tooltip */
+    .yf-kw .yf-tip {
+      display: none; position: absolute; bottom: calc(100% + 6px); left: 0;
+      background: #111827; color: #e5e7eb; font-size: 11px; line-height: 1.5;
+      padding: 7px 10px; border-radius: 6px; width: 230px; z-index: 300;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4); white-space: normal; font-weight: 400;
+    }
+    .yf-kw .yf-tip::after {
+      content:''; position:absolute; top:100%; left:10px;
+      border:5px solid transparent; border-top-color:#111827;
+    }
+    .yf-kw:hover .yf-tip { display: block; }
+    /* sentence injection */
+    .yf-inject {
+      display: block; margin: 5px 0 3px;
+      padding: 6px 12px; border-left: 3px solid var(--gold);
+      background: var(--gold-light); border-radius: 0 6px 6px 0;
+      font-size: 12px; color: #5a3e0a; font-style: italic; line-height: 1.6;
+    }
+    /* final verdict */
+    .yf-verdict {
+      margin-top: 12px; padding: 12px 16px;
+      background: linear-gradient(135deg, #1a0a0a, #2d1010);
+      color: white; border-radius: 8px; font-size: 12.5px; line-height: 1.7;
+    }
+    .yf-verdict-lbl { font-size: 9px; letter-spacing: 0.12em; opacity: 0.45; text-transform: uppercase; margin-bottom: 5px; }
+    /* legend */
+    .yf-legend {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;
+    }
+    .yf-leg {
+      font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 10px;
+    }
+    .yf-leg.blue  { background: var(--accent-light);  color: var(--accent2); }
+    .yf-leg.red   { background: var(--red-light);     color: var(--red); }
+    .yf-leg.gold  { background: var(--gold-light);    color: var(--gold); }
+    .yf-leg.orange{ background: var(--orange-light);  color: var(--orange); }
+    .yf-leg.green { background: var(--green-light);   color: var(--green); }
+    .yf-leg.inject{ background: #fdf8ed; color: #7a5010; border: 1px solid #e0c070; }
+    /* AI result */
+    .yf-ai-result {
+      font-size: 14.5px; line-height: 2; color: var(--text);
+      font-family: var(--font);
+    }
+    .yf-ai-result p { margin-bottom: 14px; }
+    .yf-ai-result p:last-child { margin-bottom: 0; }
+    /* inline annotation */
+    .yf-note {
+      display: inline;
+      font-size: 11.5px; color: var(--gold);
+      background: var(--gold-light);
+      border: 1px solid #e8d080;
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin: 0 1px;
+      font-style: normal;
+      vertical-align: baseline;
+      line-height: 1.5;
+    }
+    .yf-note-label {
+      font-weight: 700; font-size: 10px;
+      color: #7a5010; margin-right: 2px;
+    }
+    @keyframes yf-spin { to { transform: rotate(360deg); } }
+    .yf-spin { display: inline-block; animation: yf-spin 1s linear infinite; }
+
+    /* ── Responsive ── */
+    @media (max-width: 800px) {
+      .page-wrap { grid-template-columns: 1fr; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-stat-group { flex-direction: row; }
+      .stat-card { flex: 1; }
+      .hero-name { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="anno-bar">
+  <span><span class="anno-badge">NEW</span>2025年3月丘成桐公开「反对卷竞赛」，再度引爆讨论</span>
+  <div>
+    <a href="#quotes">爆梗语录</a>
+    <a href="#drama">争议事件</a>
+    <a href="#targets">炮轰对象</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-row">
+    <a class="logo" href="#">
+      <span class="logo-main">丘成桐宇宙</span>
+      <span class="logo-sub">梗词条知识库</span>
+    </a>
+    <nav>
+      <a href="#yauifier">⚡ 丘化器</a>
+      <a href="#memes" class="active">🃏 梗词条</a>
+      <a href="#quotes">💬 爆梗语录</a>
+      <a href="#drama">争议事件</a>
+      <a href="#targets">🎯 炮轰对象</a>
+      <a href="#people">🕸️ 关系网</a>
+      <a href="#trivia">🔬 冷知识</a>
+    </nav>
+    <div class="header-search">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="搜索梗、语录、事件…" autocomplete="off" />
+    </div>
+  </div>
+</header>
+
+<!-- Search overlay -->
+<div id="search-overlay">
+  <div id="search-panel"></div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">硬核狠人 · 第一代华人菲尔兹奖得主</div>
+      <div class="hero-name">
+        丘成桐<br>
+        <span class="hero-name-en">Shing-Tung Yau</span>
+      </div>
+      <div class="hero-tagline">
+        几何分析之父 · 宇宙形状的定义者 · 学术圈最敢说话的数学家<br>
+        <span style="opacity:0.6; font-size:13px;">22岁博士 → 33岁菲尔兹奖 → 一生炮轰不止</span>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-tag">🏅 菲尔兹奖 1982</span>
+        <span class="hero-tag red">🗡️ 丘田之争</span>
+        <span class="hero-tag red">💣 批北大</span>
+        <span class="hero-tag gold">📐 Calabi-Yau 流形</span>
+        <span class="hero-tag">🎓 哈佛→清华</span>
+        <span class="hero-tag">🌌 弦理论基石</span>
+        <span class="hero-tag red">🔥 纽约客事件</span>
+      </div>
+    </div>
+    <div class="hero-stat-group">
+      <div class="stat-card">
+        <div class="num gold-c">1982</div>
+        <div class="label">菲尔兹奖年份</div>
+      </div>
+      <div class="stat-card">
+        <div class="num red-c">N+1</div>
+        <div class="label">公开争议事件</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" style="color:#7eb8f7;">22岁</div>
+        <div class="label">博士毕业年龄</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Page -->
+<div class="page-wrap">
+<div class="main-col">
+
+  <!-- ── 丘化器 ── -->
+  <section id="yauifier" class="yf-section">
+    <div class="sh" style="border-bottom-color:rgba(255,255,255,0.15); margin-bottom:12px;">
+      <span class="sh-icon">⚡</span>
+      <h2 style="color:white;">丘化器</h2>
+      <span class="sh-badge" style="background:rgba(192,57,43,0.85);color:white;">NEW</span>
+      <span style="margin-left:auto; font-size:11px; color:rgba(255,255,255,0.4);">输入任意文字 → 自动植入丘成桐梗</span>
+    </div>
+    <p class="yf-desc">输入任意一段话，AI 会把它完整翻译成丘成桐的话风——他的措辞、他的视角、他的语气。不是加标注，是真正重写。</p>
+
+    <div class="yf-wrap">
+      <div class="yf-col">
+        <div class="yf-label">✍️ 输入区</div>
+        <textarea id="yf-input" placeholder="隨便寫一段話…&#10;&#10;例：「我今天在補習班刷了一天數學題，感覺自己就是做題機器。老師說要卷競賽，高考才能上北大。」"></textarea>
+        <div class="yf-actions">
+          <button id="yf-btn">⚡ 丘化！</button>
+          <button class="yf-ghost" id="yf-example">🎲 随机示例</button>
+          <button class="yf-ghost" id="yf-clear">🗑 清空</button>
+        </div>
+      </div>
+      <div class="yf-col">
+        <div class="yf-label">
+          <span>🧮 丘化结果</span>
+          <button class="yf-ghost" id="yf-copy" style="display:none;padding:4px 10px;font-size:11px;">📋 复制</button>
+        </div>
+        <div class="yf-output" id="yf-output">
+          <div class="yf-placeholder">← 填入 API Key，输入文字，点击「丘化！」</div>
+        </div>
+      </div>
+    </div>
+    <div class="yf-legend">
+      <span class="yf-leg blue">🤖 由 Claude AI 驱动</span>
+      <span class="yf-leg gold">🗣️ 真实还原丘成桐话风</span>
+      <span class="yf-leg red">🔥 支持任意话题</span>
+      <span class="yf-leg green">📋 可一键复制结果</span>
+    </div>
+  </section>
+
+  <!-- ── 梗词条 ── -->
+  <section id="memes">
+    <div class="sh">
+      <span class="sh-icon">🃏</span>
+      <h2>核心梗词条</h2>
+      <span class="sh-badge red">必读</span>
+    </div>
+    <div class="meme-grid">
+
+      <div class="meme-card">
+        <div class="meme-card-top gold">
+          <div class="meme-cat gold">成就梗</div>
+          <div class="meme-title">Calabi-Yau 流形
+            <span class="cn-en">「我就随手证了个猜想，弦理论用了几十年」</span>
+          </div>
+          <div class="meme-desc">1976年丘成桐证明 Calabi 猜想，由此产生的「Calabi-Yau 流形」后来被超弦理论直接拿走当宇宙额外维度的容器。他本人做的是纯数学，结果把整个理论物理界的基础给打好了，堪称被动躺赢。</div>
+        </div>
+        <div class="meme-card-bot">
+          <div class="meme-tags"><span class="tag">纯数学</span><span class="tag">弦理论</span><span class="tag">躺赢</span></div>
+          <div class="heat">🔥🔥🔥</div>
+        </div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-card-top red">
+          <div class="meme-cat red">自我保护梗</div>
+          <div class="meme-title">「菲奖护体」
+            <span class="cn-en">要不是我有菲尔兹奖，早被打垮了</span>
+          </div>
+          <div class="meme-desc">丘成桐公开表示："如果我没得过菲尔兹奖，早就被这些人给打垮了。"意思是菲尔兹奖是他在中国学术圈的最强护盾——想毫无凭据地攻击他，就比较难。堪称史上最硬核的奖项用法。</div>
+        </div>
+        <div class="meme-card-bot">
+          <div class="meme-tags"><span class="tag">菲尔兹奖</span><span class="tag">学术圈</span><span class="tag">硬核</span></div>
+          <div class="heat">🔥🔥🔥🔥</div>
+        </div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-card-top red">
+          <div class="meme-cat red">争议梗</div>
+          <div class="meme-title">丘田之争
+            <span class="cn-en">「门徒反目，师生大战」</span>
+          </div>
+          <div class="meme-desc">丘成桐亲手培养的学生田刚（北大数学院院长），后来与老师公开决裂。丘指控田刚涉嫌学术不端，田方反击称这是派系斗争。被誉为华人数学圈最大狗血师徒剧，至今未有定论。</div>
+        </div>
+        <div class="meme-card-bot">
+          <div class="meme-tags"><span class="tag">田刚</span><span class="tag">北大</span><span class="tag">师徒反目</span></div>
+          <div class="heat">🔥🔥🔥🔥🔥</div>
+        </div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-card-top purple">
+          <div class="meme-cat purple">国际争议梗</div>
+          <div class="meme-title">Manifold Destiny 事件
+            <span class="cn-en">「纽约客的那篇文章」</span>
+          </div>
+          <div class="meme-desc">2006年《纽约客》发表长文，指控丘成桐试图将庞加莱猜想的功劳转移给自己的学生曹怀东和朱熹平，质疑其动机和学术诚信。丘成桐随即愤怒反驳，双方互撕引发国际数学界震动。</div>
+        </div>
+        <div class="meme-card-bot">
+          <div class="meme-tags"><span class="tag">庞加莱猜想</span><span class="tag">纽约客</span><span class="tag">Perelman</span></div>
+          <div class="heat">🔥🔥🔥🔥</div>
+        </div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-card-top orange">
+          <div class="meme-cat orange">教育批评梗</div>
+          <div class="meme-title">「做习题的机器」
+            <span class="cn-en">中国大学生是解题器，不是数学家</span>
+          </div>
+          <div class="meme-desc">丘成桐批评中国教育体系："大多数学生对数学根本没有清晰的概念，对定理不甚了了，只是做习题的机器。这样的教育体系，难以培养出什么数学人才。"每隔几年重新流传一次，网友戏称"定期发作"。</div>
+        </div>
+        <div class="meme-card-bot">
+          <div class="meme-tags"><span class="tag">教育批评</span><span class="tag">刷题</span><span class="tag">高考</span></div>
+          <div class="heat">🔥🔥🔥🔥</div>
+        </div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-card-top blue">
+          <div class="meme-cat blue">回国建设梗</div>
+          <div class="meme-title">哈佛→清华 大迁徙
+            <span class="cn-en">2022年全职加入清华</span>
+          </div>
+          <div class="meme-desc">2022年丘成桐宣布从哈佛退休，全职加入清华大学丘成桐数学科学中心。一时间各方解读纷飞：有人说是爱国，有人说是战略，有人说是炮轰完北大终于找到了自己人。本人表示：就是想建设中国数学。</div>
+        </div>
+        <div class="meme-card-bot">
+          <div class="meme-tags"><span class="tag">清华</span><span class="tag">回国</span><span class="tag">各方解读</span></div>
+          <div class="heat">🔥🔥🔥</div>
+        </div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-card-top green">
+          <div class="meme-cat green">人生逆袭梗</div>
+          <div class="meme-title">14岁丧父，22岁博士
+            <span class="cn-en">「逆境起飞」的教科书范本</span>
+          </div>
+          <div class="meme-desc">父亲在他14岁时去世，家境贫寒。他靠奖学金赴美，22岁在UC伯克利拿到博士，师从陈省身。六年后证明了困扰数学界二十余年的 Calabi 猜想。网友称此为「人生难度地狱模式，通关方式：直接封神」。</div>
+        </div>
+        <div class="meme-card-bot">
+          <div class="meme-tags"><span class="tag">逆袭</span><span class="tag">人生故事</span><span class="tag">励志</span></div>
+          <div class="heat">🔥🔥🔥</div>
+        </div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-card-top red">
+          <div class="meme-cat red">教育批评梗</div>
+          <div class="meme-title">「反对卷竞赛」
+            <span class="cn-en">2025年最新发作</span>
+          </div>
+          <div class="meme-desc">2025年3月，丘成桐再度发声：中国孩子从小学开始备战奥数，拿到金牌后继续对数学有兴趣的很少，纯粹是功利化过程。「刷题只会磨灭对数学的兴趣」。网友：你每隔几年都要说一遍，但年年有人刷。</div>
+        </div>
+        <div class="meme-card-bot">
+          <div class="meme-tags"><span class="tag">奥数</span><span class="tag">竞赛</span><span class="tag">2025</span></div>
+          <div class="heat">🔥🔥🔥🔥</div>
+        </div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-card-top gold">
+          <div class="meme-cat gold">物理挂钩梗</div>
+          <div class="meme-title">「我只是个数学家」
+            <span class="cn-en">被物理学界强行认领</span>
+          </div>
+          <div class="meme-desc">Calabi-Yau 流形被弦理论采用后，物理学家们频繁引用丘的工作。丘成桐对此态度复杂：他欣慰于数学被物理应用，但同时认为物理学家对流形的理解并不总是严谨的。「我做的是数学，不是物理」。</div>
+        </div>
+        <div class="meme-card-bot">
+          <div class="meme-tags"><span class="tag">弦理论</span><span class="tag">物理学家</span><span class="tag">边界感</span></div>
+          <div class="heat">🔥🔥</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 爆梗语录 ── -->
+  <section id="quotes">
+    <div class="sh">
+      <span class="sh-icon">💬</span>
+      <h2>爆梗语录库</h2>
+      <span class="sh-badge gold">收藏级</span>
+    </div>
+
+    <!-- Hall of flame -->
+    <div class="hof">
+      <div class="hof-label">🏆 语录之王 · 流传最广</div>
+      <div class="hof-quote">「如果我没得过菲尔兹奖，<em>早就被那帮人给打垮了。</em>」</div>
+      <div class="hof-source">— 丘成桐，澎湃新闻专访</div>
+    </div>
+
+    <div class="quote-grid">
+      <div class="quote-card spicy">
+        <div class="quote-text">大多数学生对数学根本没有清晰的概念，对定理不甚了了，只是<strong>做习题的机器</strong>。这样的教育体系，难以培养出什么数学人才。</div>
+        <div class="quote-meta">
+          <span class="quote-source">— 《北京科技报》专访，2005</span>
+          <span class="quote-heat">热度 🔥🔥🔥🔥🔥</span>
+        </div>
+      </div>
+
+      <div class="quote-card hardline">
+        <div class="quote-text">清华北大的学生总说要干大事，话很动听，但<strong>有这个能力吗？</strong></div>
+        <div class="quote-meta">
+          <span class="quote-source">— 丘成桐，采访语录</span>
+          <span class="quote-heat">热度 🔥🔥🔥🔥</span>
+        </div>
+      </div>
+
+      <div class="quote-card wisdom">
+        <div class="quote-text">精神受到压力的日子，<strong>数学从来没有让我失望</strong>。</div>
+        <div class="quote-meta">
+          <span class="quote-source">— 腾讯新闻专访，2021</span>
+          <span class="quote-heat">热度 🔥🔥🔥</span>
+        </div>
+      </div>
+
+      <div class="quote-card spicy">
+        <div class="quote-text">中国奥数竞赛成了升学加分的途径，很多孩子拿到金牌后<strong>对数学完全失去了兴趣</strong>。这变成了一个很功利的过程。</div>
+        <div class="quote-meta">
+          <span class="quote-source">— 中国新闻周刊，2025年3月</span>
+          <span class="quote-heat">热度 🔥🔥🔥🔥</span>
+        </div>
+      </div>
+
+      <div class="quote-card hardline">
+        <div class="quote-text">我常常看国内名校的BBS，很少看到有严肃的学术讨论，多的是<strong>牢骚和随意的吵骂和争执</strong>。</div>
+        <div class="quote-meta">
+          <span class="quote-source">— 丘成桐，公开发言</span>
+          <span class="quote-heat">热度 🔥🔥🔥</span>
+        </div>
+      </div>
+
+      <div class="quote-card wisdom">
+        <div class="quote-text">数学不仅是一种工具，它是人类认识宇宙本质的语言。<strong>宇宙的深层结构必然是数学的。</strong></div>
+        <div class="quote-meta">
+          <span class="quote-source">— 丘成桐，学术演讲</span>
+          <span class="quote-heat">热度 🔥🔥🔥</span>
+        </div>
+      </div>
+
+      <div class="quote-card spicy">
+        <div class="quote-text">为了应付中高考，学生只需要做一件事，就是<strong>刷题，直到形成条件反射</strong>。反复刷题磨灭兴趣，也磨灭了学科之间的关联。</div>
+        <div class="quote-meta">
+          <span class="quote-source">— 长沙晚报，2025年4月</span>
+          <span class="quote-heat">热度 🔥🔥🔥🔥</span>
+        </div>
+      </div>
+
+      <div class="quote-card wisdom">
+        <div class="quote-text">中国要成为数学强国，<strong>不能依赖外国</strong>。我们必须在中国本土培养出世界一流的数学家。</div>
+        <div class="quote-meta">
+          <span class="quote-source">— 清华大学演讲，2022</span>
+          <span class="quote-heat">热度 🔥🔥🔥</span>
+        </div>
+      </div>
+
+      <div class="quote-card hardline">
+        <div class="quote-text"><strong>相对于欧美的数学水平，中国数学界没有辉煌过。</strong>我们有好的数学家，但还没有到那个高度。</div>
+        <div class="quote-meta">
+          <span class="quote-source">— 搜狐采访，2016</span>
+          <span class="quote-heat">热度 🔥🔥🔥🔥</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 争议事件 ── -->
+  <section id="drama">
+    <div class="sh">
+      <span class="sh-icon">⚡</span>
+      <h2>争议事件全档案</h2>
+      <span class="sh-badge red">戏多</span>
+    </div>
+    <div class="drama-list">
+
+      <div class="drama-item">
+        <div class="drama-head">
+          <div class="drama-icon">⚔️</div>
+          <div class="drama-info">
+            <div class="drama-top">
+              <span class="drama-title">丘田之争</span>
+              <span class="drama-year">2005年–至今</span>
+              <span class="drama-level s">S级宫斗</span>
+            </div>
+            <div class="drama-desc">丘成桐亲自培养的得意门生田刚（后任北大数学学院院长），公开与恩师决裂。丘成桐在《北京科技报》专访中指控田刚及其团队涉及学术不端，学风浮夸，「田刚的学问距世界第一流数学家相差很远」。田方反击称这是门派之争。</div>
+          </div>
+        </div>
+        <div class="drama-body">
+          <details>
+            <summary>展开完整剧情</summary>
+            <div class="drama-detail">
+              <p><strong>导火索：</strong>2005年8月，《北京科技报》专访丘成桐。丘公开批评中国学界腐败，并点名指责田刚：称其不应同时担任多个单位职务，并暗示其有学术不当行为。</p>
+              <p><strong>田刚反击：</strong>北大数学院随即发声明反驳，指丘成桐的指控出于私怨，属于派系斗争。多名北大数学家联署支持田刚。</p>
+              <p><strong>丘成桐升级：</strong>丘在澎湃专访中进一步表示，他是凭借菲尔兹奖才没被「这些人打垮」，否则早已失败。言辞之激烈令圈外人大为震惊。</p>
+              <p><strong>现状：</strong>双方多年来无公开和解，田刚依然担任北大要职，丘成桐继续炮轰北大体制。事件影响延续至今。</p>
+              <div class="drama-verdict draw">⚖️ 目前：双方均未认输，争议持续</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="drama-item">
+        <div class="drama-head">
+          <div class="drama-icon">📰</div>
+          <div class="drama-info">
+            <div class="drama-top">
+              <span class="drama-title">Manifold Destiny 事件</span>
+              <span class="drama-year">2006年8月</span>
+              <span class="drama-level s">S级国际轰炸</span>
+            </div>
+            <div class="drama-desc">《纽约客》杂志发表长篇报道《Manifold Destiny》，指控丘成桐试图将 Perelman 证明庞加莱猜想的功劳，转嫁给自己的学生曹怀东与朱熹平，质疑其学术诚信与动机。随即引发全球数学界轩然大波。</div>
+          </div>
+        </div>
+        <div class="drama-body">
+          <details>
+            <summary>展开完整剧情</summary>
+            <div class="drama-detail">
+              <p><strong>背景：</strong>俄国数学家 Grigori Perelman 于2002–2003年发表三篇论文，完整证明庞加莱猜想（千禧年难题之一）。丘成桐的学生曹怀东与朱熹平随后发表长达三百余页的「完整验证」论文，发表于丘主编的《亚洲数学期刊》。</p>
+              <p><strong>《纽约客》爆发：</strong>文章记者 Sylvia Nasar（《美丽心灵》作者）写道，丘成桐试图为中国学者争功，甚至公开宣称中国数学家完成了「最后的证明」。文章用词尖锐，描述了一个「争名夺利」的丘成桐形象。</p>
+              <p><strong>剧情反转：</strong>同年12月，有学者发现曹朱论文有段落直接照抄了 Kleiner 和 Lott 对 Perelman 论文的笔记（未注明出处），被迫刊发更正。</p>
+              <p><strong>结局：</strong>Perelman 本人获得菲尔兹奖后拒绝领奖，隐居至今。丘成桐否认所有指控。国际数学界普遍认可 Perelman 的首要贡献。</p>
+              <div class="drama-verdict complex">🌀 结局：Perelman 功劳确立，但各方解读至今分歧</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="drama-item">
+        <div class="drama-head">
+          <div class="drama-icon">🏫</div>
+          <div class="drama-info">
+            <div class="drama-top">
+              <span class="drama-title">炮轰北大数学系</span>
+              <span class="drama-year">2005年–持续发作</span>
+              <span class="drama-level a">A级周期性发作</span>
+            </div>
+            <div class="drama-desc">丘成桐曾公开表示北京大学引进海归的方式有问题，「打压」其他高校；北大数学的水平与世界一流存在差距；并批评某些教授以行政方式压制学术讨论。北大方面历次予以否认。</div>
+          </div>
+        </div>
+        <div class="drama-body">
+          <details>
+            <summary>展开完整剧情</summary>
+            <div class="drama-detail">
+              <p><strong>丘的主要指控：</strong>批评北大数学系用行政手段控制学术资源，「北京大学和清华大学对中国其他大学的打压，令人很灰心」。</p>
+              <p><strong>海归争议：</strong>指责某些海归学者回国后挂名占位，实际在国内工作时间极短，却享受大量资源和荣誉，属于「挂名院士」操作。</p>
+              <p><strong>北大的反应：</strong>校方通常不直接回应，相关人士以「不值一驳」或「派系之见」回应。</p>
+              <div class="drama-verdict complex">🌀 结局：双方各说各话，没有终点</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="drama-item">
+        <div class="drama-head">
+          <div class="drama-icon">🏆</div>
+          <div class="drama-info">
+            <div class="drama-top">
+              <span class="drama-title">批评清华竞赛惨败</span>
+              <span class="drama-year">2020年</span>
+              <span class="drama-level b">B级网络热议</span>
+            </div>
+            <div class="drama-desc">网上流传丘成桐批评清华大学在2020年大学生数学竞赛中表现不佳的消息，引发大量讨论。部分网友认为此言出自对清华的期许，另一些则认为是「连清华都不放过」。</div>
+          </div>
+        </div>
+        <div class="drama-body">
+          <details>
+            <summary>展开完整剧情</summary>
+            <div class="drama-detail">
+              <p>事件本身较为简单：丘成桐在相关场合对清华数学系的竞赛成绩表示不满，认为以清华的资源和生源，不应该有这样的表现。</p>
+              <p>这一事件在知乎引发大量讨论，网友分析其是否真的批评了清华，还是被断章取义，争论不休，最终成为「丘成桐炮轰系列」的新一章。</p>
+              <div class="drama-verdict yau">✅ 结局：丘成桐依旧全职加入清华，恩怨未影响大局</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 炮轰对象 ── -->
+  <section id="targets">
+    <div class="sh">
+      <span class="sh-icon">🎯</span>
+      <h2>炮轰对象大全</h2>
+      <span class="sh-badge red">危险名单</span>
+    </div>
+    <div class="target-grid">
+
+      <div class="target-card">
+        <div class="target-head">
+          <div class="target-avatar red">刚</div>
+          <div>
+            <div class="target-name">田刚</div>
+            <div class="target-subtitle">前学生 · 现对手</div>
+          </div>
+        </div>
+        <div class="target-desc">由丘亲手培养，后成北大数学院院长。师徒关系破裂，丘公开质疑其学术道德，属于丘炮轰系列中最长情的一段。</div>
+        <div class="target-sample">「田刚的学问距世界第一流数学家相差很远。」</div>
+        <div class="target-intensity">
+          炮轰烈度：
+          <div class="dots">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="target-head">
+          <div class="target-avatar orange">北大</div>
+          <div>
+            <div class="target-name">北京大学数学系</div>
+            <div class="target-subtitle">机构靶 · 常规打击</div>
+          </div>
+        </div>
+        <div class="target-desc">指其行政干预学术、打压其他高校、引进海归不规范。北大数学系是丘的长期批评对象。</div>
+        <div class="target-sample">「北大对中国其他大学的打压，令人很灰心。」</div>
+        <div class="target-intensity">
+          炮轰烈度：
+          <div class="dots">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="target-head">
+          <div class="target-avatar gold">高考</div>
+          <div>
+            <div class="target-name">高考制度</div>
+            <div class="target-subtitle">制度靶 · 深层批判</div>
+          </div>
+        </div>
+        <div class="target-desc">认为高考的刷题文化从根本上扼杀了学生对数学的兴趣，培养的是做题机器而非数学家。</div>
+        <div class="target-sample">「刷题直到形成条件反射，磨灭兴趣也磨灭了学科关联。」</div>
+        <div class="target-intensity">
+          炮轰烈度：
+          <div class="dots">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="target-head">
+          <div class="target-avatar red">奥数</div>
+          <div>
+            <div class="target-name">奥数竞赛体制</div>
+            <div class="target-subtitle">赛道靶 · 2025年最新</div>
+          </div>
+        </div>
+        <div class="target-desc">批评奥数沦为升学工具，功利化严重。「拿到金牌后继续对数学有兴趣的孩子很少。」2025年再度重申。</div>
+        <div class="target-sample">「卷竞赛不合理，是系统性问题，不是孩子的问题。」</div>
+        <div class="target-intensity">
+          炮轰烈度：
+          <div class="dots">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="target-head">
+          <div class="target-avatar blue">学风</div>
+          <div>
+            <div class="target-name">中国学术浮夸风</div>
+            <div class="target-subtitle">文化靶 · 泛批</div>
+          </div>
+        </div>
+        <div class="target-desc">批评名校BBS充斥牢骚和吵架，缺乏严肃学术讨论；批评部分学者只看名利，不做真研究。</div>
+        <div class="target-sample">「很少看到有严肃的学术讨论，多的是牢骚和随意的争执。」</div>
+        <div class="target-intensity">
+          炮轰烈度：
+          <div class="dots">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <div class="target-head">
+          <div class="target-avatar gold">纽约客</div>
+          <div>
+            <div class="target-name">《纽约客》杂志</div>
+            <div class="target-subtitle">媒体靶 · 2006年</div>
+          </div>
+        </div>
+        <div class="target-desc">2006年《纽约客》发表《Manifold Destiny》对其进行严厉批评，丘随即公开反驳，称文章严重失实、充满偏见。</div>
+        <div class="target-sample">「这篇文章是对我的严重诽谤，我保留法律追责权利。」</div>
+        <div class="target-intensity">
+          炮轰烈度：
+          <div class="dots">
+            <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 关系网 ── -->
+  <section id="people">
+    <div class="sh">
+      <span class="sh-icon">🕸️</span>
+      <h2>人物关系图谱</h2>
+      <span class="sh-badge blue">宇宙连线</span>
+    </div>
+    <div class="people-grid">
+      <div class="person-card">
+        <div class="person-avatar mentor">陈</div>
+        <div>
+          <div class="person-rel mentor">师承 · 导师</div>
+          <div class="person-name">陈省身</div>
+          <div class="person-note">丘的博士导师，微分几何泰斗，师徒传承是20世纪华人数学最重要的脉络之一</div>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar ally">R.S</div>
+        <div>
+          <div class="person-rel ally">铁杆盟友</div>
+          <div class="person-name">Richard Schoen</div>
+          <div class="person-note">正质量定理合作者，Schoen-Yau 组合被誉为几何分析史上最强搭档</div>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar ally">P.L</div>
+        <div>
+          <div class="person-rel ally">长期合作者</div>
+          <div class="person-name">Peter Li</div>
+          <div class="person-note">Li-Yau 不等式的「另一半」，几十年的研究伙伴</div>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar enemy">刚</div>
+        <div>
+          <div class="person-rel enemy">公开决裂</div>
+          <div class="person-name">田刚</div>
+          <div class="person-note">亲传弟子，后成最大学术对手。丘田之争是华人数学圈最持久的恩怨情仇</div>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar student">曹</div>
+        <div>
+          <div class="person-rel student">得意学生</div>
+          <div class="person-name">曹怀东</div>
+          <div class="person-note">丘的学生，参与庞加莱猜想验证，因 Manifold Destiny 事件被牵连入争议</div>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar neutral">Per</div>
+        <div>
+          <div class="person-rel neutral">争议相关</div>
+          <div class="person-name">Grigori Perelman</div>
+          <div class="person-note">庞加莱猜想真正证明者，拒领菲尔兹奖，隐居俄罗斯，与本事件无直接互动</div>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar ally">U.K</div>
+        <div>
+          <div class="person-rel ally">学术合作者</div>
+          <div class="person-name">Karen Uhlenbeck</div>
+          <div class="person-note">DUY 定理合作者，后获阿贝尔奖（数学诺贝尔），合作结出重要成果</div>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar student">田</div>
+        <div>
+          <div class="person-rel student">学生→冲突</div>
+          <div class="person-name">田刚（早期）</div>
+          <div class="person-note">曾是丘最得意的学生之一，Kähler-Einstein 度量研究有重要贡献，后关系破裂</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 冷知识 ── -->
+  <section id="trivia">
+    <div class="sh">
+      <span class="sh-icon">🔬</span>
+      <h2>你不知道的冷知识</h2>
+      <span class="sh-badge purple">涨姿势</span>
+    </div>
+    <div class="trivia-grid">
+      <div class="trivia-card">
+        <div class="trivia-num">01</div>
+        <div class="trivia-text"><strong>宇宙形状可能由他定义</strong>——超弦理论认为额外维度卷曲成 Calabi-Yau 流形，这意味着我们生活的宇宙结构，数学上是丘成桐描述的。</div>
+      </div>
+      <div class="trivia-card">
+        <div class="trivia-num">02</div>
+        <div class="trivia-text"><strong>菲尔兹奖只给40岁以下</strong>——丘成桐1982年得奖时33岁，此后再无华人获此奖（截至本文编写时）。可以说他至今仍是唯一。</div>
+      </div>
+      <div class="trivia-card">
+        <div class="trivia-num">03</div>
+        <div class="trivia-text"><strong>他证明的东西连物理学家自己都没想到能用</strong>——Calabi-Yau 流形诞生十年后才被弦理论采用，属于纯数学超前物理应用的典型案例。</div>
+      </div>
+      <div class="trivia-card">
+        <div class="trivia-num">04</div>
+        <div class="trivia-text"><strong>Calabi-Yau 流形已知有数亿种</strong>——物理学家不知道哪一种才是「真正的宇宙形状」，这成了弦理论一个公认的难题。</div>
+      </div>
+      <div class="trivia-card">
+        <div class="trivia-num">05</div>
+        <div class="trivia-text"><strong>他同时获得了菲尔兹奖和沃尔夫奖</strong>——全球只有极少数数学家同时拿到这两个最高奖，丘成桐是其中之一（分别在1982和2010年）。</div>
+      </div>
+      <div class="trivia-card">
+        <div class="trivia-num">06</div>
+        <div class="trivia-text"><strong>父亲去世时他14岁</strong>——家境贫寒的他靠奖学金熬过中学，再靠奖学金去美国读博，22岁毕业。33岁封神。没有任何运气加成，纯靠数学。</div>
+      </div>
+      <div class="trivia-card">
+        <div class="trivia-num">07</div>
+        <div class="trivia-text"><strong>他是弦理论的「外包数学家」</strong>——物理学家们开玩笑说，弦理论的核心数学都是「外包给丘成桐」的，他一个数学家支撑了整个理论物理的几何框架。</div>
+      </div>
+      <div class="trivia-card">
+        <div class="trivia-num">08</div>
+        <div class="trivia-text"><strong>他写过一本给大众的书</strong>——《The Shape of Inner Space》（2010）用科普语言解释 Calabi-Yau 流形，试图让普通人理解宇宙的几何形状，被誉为「最难懂的科普书之一」。</div>
+      </div>
+      <div class="trivia-card">
+        <div class="trivia-num">09</div>
+        <div class="trivia-text"><strong>他批评过的学生有人也获了菲尔兹奖</strong>——田刚（被他批评的学生）在2014年被提名菲尔兹奖候选人但未获奖。师生之间的恩怨并不影响各自的学术地位。</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+
+  <div class="sb-card">
+    <div class="sb-card-head">📋 基本档案</div>
+    <div class="sb-card-body">
+      <div class="info-row"><span class="k">本名</span><span class="v">丘成桐</span></div>
+      <div class="info-row"><span class="k">英文名</span><span class="v">Shing-Tung Yau</span></div>
+      <div class="info-row"><span class="k">生日</span><span class="v">1949年4月4日</span></div>
+      <div class="info-row"><span class="k">出生地</span><span class="v">广东汕头</span></div>
+      <div class="info-row"><span class="k">成长地</span><span class="v">香港</span></div>
+      <div class="info-row"><span class="k">导师</span><span class="v">陈省身</span></div>
+      <div class="info-row"><span class="k">博士年龄</span><span class="v">22岁（UC伯克利）</span></div>
+      <div class="info-row"><span class="k">现单位</span><span class="v">清华大学（2022–）</span></div>
+      <div class="info-row"><span class="k">前单位</span><span class="v">哈佛大学（~40年）</span></div>
+      <div class="info-row"><span class="k">争议等级</span><span class="v" style="color:var(--red)">🔥 持续输出型</span></div>
+    </div>
+  </div>
+
+  <div class="sb-card">
+    <div class="sb-card-head">🏅 荣誉柜</div>
+    <div class="sb-card-body">
+      <div class="award-row">
+        <span class="ico">🥇</span>
+        <div>
+          <div class="aw-name">菲尔兹奖</div>
+          <div class="aw-year">1982 · 首位华人得主</div>
+        </div>
+      </div>
+      <div class="award-row">
+        <span class="ico">🏆</span>
+        <div>
+          <div class="aw-name">沃尔夫数学奖</div>
+          <div class="aw-year">2010 · Wolf Prize</div>
+        </div>
+      </div>
+      <div class="award-row">
+        <span class="ico">🎖️</span>
+        <div>
+          <div class="aw-name">Crafoord Prize</div>
+          <div class="aw-year">1994 · 瑞典皇家科学院</div>
+        </div>
+      </div>
+      <div class="award-row">
+        <span class="ico">⭐</span>
+        <div>
+          <div class="aw-name">麦克阿瑟天才奖</div>
+          <div class="aw-year">1985</div>
+        </div>
+      </div>
+      <div class="award-row">
+        <span class="ico">🌟</span>
+        <div>
+          <div class="aw-name">美国国家科学奖章</div>
+          <div class="aw-year">1997</div>
+        </div>
+      </div>
+      <div class="award-row">
+        <span class="ico">📐</span>
+        <div>
+          <div class="aw-name">Veblen 几何奖</div>
+          <div class="aw-year">1981 · AMS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-card">
+    <div class="sb-card-head">🃏 梗标签云</div>
+    <div class="sb-card-body">
+      <div class="tag-cloud">
+        <span class="cloud-tag s1">🔥 菲奖护体</span>
+        <span class="cloud-tag s2">📐 宇宙形状</span>
+        <span class="cloud-tag s1">⚔️ 丘田之争</span>
+        <span class="cloud-tag s3">🧠 做题机器</span>
+        <span class="cloud-tag s4">📰 纽约客事件</span>
+        <span class="cloud-tag s1">💣 批北大</span>
+        <span class="cloud-tag s5">🏫 哈佛→清华</span>
+        <span class="cloud-tag s2">🌌 Calabi-Yau</span>
+        <span class="cloud-tag s3">🎓 22岁博士</span>
+        <span class="cloud-tag s4">🌀 弦理论</span>
+        <span class="cloud-tag s1">🎯 反对卷竞赛</span>
+        <span class="cloud-tag s5">💪 逆袭封神</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <strong>🤔 编者按：</strong><br>
+    丘成桐是极少数「数学造诣」和「发言频率」都能排进顶尖的数学家。他的争议言论几乎每隔几年就会发酵一次，但他每次都有理有据、敢说敢担。<br><br>
+    你可以不同意他的每句话，但很难否认：他在说别人不敢说的事。
+  </div>
+
+  <div class="sb-card">
+    <div class="sb-card-head">📅 争议时间线</div>
+    <div class="sb-card-body">
+      <div class="mini-timeline">
+        <div class="mt-item gold">
+          <div class="mt-year">1982</div>
+          <div class="mt-event">菲尔兹奖加冕</div>
+          <div class="mt-note">华人第一，从此「菲奖护体」</div>
+        </div>
+        <div class="mt-item hot">
+          <div class="mt-year">2005</div>
+          <div class="mt-event">丘田之争爆发</div>
+          <div class="mt-note">公开批田刚、北大，震动学界</div>
+        </div>
+        <div class="mt-item hot">
+          <div class="mt-year">2006</div>
+          <div class="mt-event">纽约客反击</div>
+          <div class="mt-note">Manifold Destiny，国际级别炸锅</div>
+        </div>
+        <div class="mt-item">
+          <div class="mt-year">2009</div>
+          <div class="mt-event">创立数学竞赛</div>
+          <div class="mt-note">丘成桐中学数学奖，发掘天才</div>
+        </div>
+        <div class="mt-item">
+          <div class="mt-year">2020</div>
+          <div class="mt-event">批清华竞赛成绩</div>
+          <div class="mt-note">网络热议，知乎千赞长文</div>
+        </div>
+        <div class="mt-item gold">
+          <div class="mt-year">2022</div>
+          <div class="mt-event">全职加入清华</div>
+          <div class="mt-note">哈佛退休，回国建设新篇章</div>
+        </div>
+        <div class="mt-item hot">
+          <div class="mt-year">2025</div>
+          <div class="mt-event">再度反对卷竞赛</div>
+          <div class="mt-note">「刷题磨灭兴趣」，新一轮讨论</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="ft">丘成桐宇宙 · 梗词条知识库</div>
+  <div>由 AI 辅助整理 · 内容仅供娱乐和参考 · 欢迎补充词条</div>
+  <div style="margin-top:8px;">
+    <a href="#memes">梗词条</a>
+    <a href="#quotes">爆梗语录</a>
+    <a href="#drama">争议档案</a>
+    <a href="#targets">炮轰对象</a>
+    <a href="#people">关系网</a>
+  </div>
+  <div style="margin-top:10px; font-size:11px; opacity:0.35;">
+    参考：维基百科 · 澎湃新闻 · 中国新闻周刊 · 知乎 · The New Yorker（Manifold Destiny, 2006）
+  </div>
+</footer>
+
+<script>
+  // ── Search ──
+  const DB = [
+    { t:'Calabi-Yau 流形', x:'宇宙形状，弦理论基石，丘的最大成就', cat:'成就梗', sec:'#memes' },
+    { t:'菲奖护体', x:'「要不是我拿了菲尔兹奖，早就被打垮了」经典自我保护语录', cat:'爆梗语录', sec:'#quotes' },
+    { t:'丘田之争', x:'师生反目，田刚 vs 丘成桐，华人数学圈最大狗血剧', cat:'争议事件', sec:'#drama' },
+    { t:'Manifold Destiny', x:'2006年纽约客长文，质疑丘成桐庞加莱猜想争功', cat:'争议事件', sec:'#drama' },
+    { t:'做习题的机器', x:'批评中国教育只会刷题，磨灭数学兴趣', cat:'炮轰语录', sec:'#quotes' },
+    { t:'批评北大', x:'北大数学系打压其他院校，学风浮夸', cat:'炮轰对象', sec:'#targets' },
+    { t:'反对卷竞赛', x:'奥数功利化，2025年最新发言', cat:'炮轰对象', sec:'#targets' },
+    { t:'哈佛→清华', x:'2022年全职加入清华，回国建设数学', cat:'梗词条', sec:'#memes' },
+    { t:'22岁博士', x:'UC伯克利，导师陈省身，人生逆袭起点', cat:'冷知识', sec:'#trivia' },
+    { t:'陈省身', x:'丘的博士导师，微分几何泰斗，师承关系', cat:'关系网', sec:'#people' },
+    { t:'田刚', x:'丘的学生，后成最大学术对手，北大数学院长', cat:'炮轰对象', sec:'#targets' },
+    { t:'Perelman', x:'庞加莱猜想真正证明者，拒领菲尔兹奖', cat:'关系网', sec:'#people' },
+    { t:'弦理论', x:'采用Calabi-Yau流形，丘的数学被物理界强行认领', cat:'梗词条', sec:'#memes' },
+    { t:'清华北大的学生', x:'「总说干大事，有这能力吗」经典硬话', cat:'爆梗语录', sec:'#quotes' },
+    { t:'精神压力', x:'「精神受到压力的日子，数学从来没有让我失望」', cat:'金句', sec:'#quotes' },
+  ];
+
+  const inp = document.getElementById('search-input');
+  const overlay = document.getElementById('search-overlay');
+  const panel = document.getElementById('search-panel');
+
+  inp.addEventListener('input', () => {
+    const q = inp.value.trim().toLowerCase();
+    if (!q) { overlay.classList.remove('on'); return; }
+    const hits = DB.filter(d => d.t.toLowerCase().includes(q) || d.x.toLowerCase().includes(q));
+    if (!hits.length) {
+      panel.innerHTML = `<div class="s-item"><div class="s-title" style="color:var(--text3)">未找到"${inp.value}"</div><div class="s-excerpt">试试：田刚、菲尔兹、弦理论、北大…</div></div>`;
+    } else {
+      panel.innerHTML = hits.map(h =>
+        `<div class="s-item" onclick="goto('${h.sec}')">
+          <span class="s-cat">${h.cat}</span>
+          <div class="s-title">${h.t}</div>
+          <div class="s-excerpt">${h.x}</div>
+        </div>`
+      ).join('');
+    }
+    overlay.classList.add('on');
+  });
+
+  function goto(sec) {
+    overlay.classList.remove('on');
+    inp.value = '';
+    document.querySelector(sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('on');
+  });
+
+  // ── Yauifier ──
+  // 本地開發用 Flask，線上部署自動切換到 Vercel Serverless
+  const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const YAU_API  = IS_LOCAL ? 'http://localhost:5501/yauify' : '/api/yauify';
+
+  // 訪問碼（線上版才需要）
+  function getAccessCode() { return localStorage.getItem('yau_access_code') || ''; }
+  function setAccessCode(c) { localStorage.setItem('yau_access_code', c); }
+
+  // 動態插入訪問碼輸入框（僅線上環境）
+  if (!IS_LOCAL) {
+    const codeRow = document.createElement('div');
+    codeRow.id = 'yf-code-row';
+    codeRow.style.cssText = 'display:flex;align-items:center;gap:10px;margin-bottom:14px;background:rgba(0,0,0,0.2);border-radius:8px;padding:10px 14px;';
+    codeRow.innerHTML = `
+      <span style="font-size:12px;color:rgba(255,255,255,0.5);white-space:nowrap;">🔐 訪問碼</span>
+      <input id="yf-code" type="password" placeholder="向站長索取…" autocomplete="off"
+        style="flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+               border-radius:6px;padding:7px 12px;color:white;font-size:13px;outline:none;" />
+      <button id="yf-code-save" class="yf-ghost" style="white-space:nowrap;font-size:12px;padding:6px 12px;">保存</button>
+      <span id="yf-code-status" style="font-size:11px;color:rgba(255,255,255,0.45);"></span>
+    `;
+    // 插到 .yf-wrap 之前
+    const wrap = document.querySelector('.yf-wrap');
+    wrap.parentNode.insertBefore(codeRow, wrap);
+
+    const saved = getAccessCode();
+    if (saved) {
+      document.getElementById('yf-code').value = saved;
+      document.getElementById('yf-code-status').textContent = '✅ 已保存';
+    }
+    document.getElementById('yf-code-save').addEventListener('click', () => {
+      const v = document.getElementById('yf-code').value.trim();
+      setAccessCode(v);
+      document.getElementById('yf-code-status').textContent = '✅ 已保存';
+      setTimeout(() => document.getElementById('yf-code-status').textContent = '', 2000);
+    });
+    document.getElementById('yf-code').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('yf-code-save').click();
+    });
+  }
+
+  const YEXAMPLES = [
+    '我今天在补习班刷了一天数学题，感觉自己就是个做题机器。老师说要卷竞赛，高考才能上北大清华。',
+    '北京大学的数学系水平怎么样？我想读研，导师很重要，听说哈佛、清华都是顶尖选择。',
+    '弦理论是现代物理最美的理论，宇宙的时空结构由额外维度决定，和数学关系很深。',
+    '我的导师是位厉害的教授，发表了很多论文，是院士。他说成功靠的是刷题和参加竞赛。',
+    '今天考试又考砸了，感觉自己不适合学数学。证明一道定理花了我一整天还没出来。',
+    '中国的教育体系培养了很多优秀学生，奥数金牌数量全球第一，大家都很努力。',
+  ];
+
+  function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  // 把 AI 輸出中的 （注：...） 渲染成高亮注解標籤
+  function renderYauResult(text) {
+    // 1. escape HTML
+    let s = text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    // 2. 把 （注：...） 替換成帶樣式的 span
+    //    同時支援 (注：...) 半角和 （注：...） 全角括號
+    s = s.replace(/[（(]注：([^）)]+)[）)]/g, (_, inner) => {
+      const escaped = inner.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return `<span class="yf-note"><span class="yf-note-label">注</span>${escaped}</span>`;
+    });
+
+    // 3. 段落：雙換行轉 <p>，單換行轉 <br>
+    const paras = s.split(/\n{2,}/);
+    if (paras.length > 1) {
+      return paras.map(p => `<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+    }
+    return s.replace(/\n/g, '<br>');
+  }
+
+  async function yauify(text) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (!IS_LOCAL) {
+      const code = getAccessCode();
+      if (!code) throw new Error('請先輸入訪問碼並保存');
+      headers['X-Access-Code'] = code;
+    }
+    const resp = await fetch(YAU_API, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ text })
+    });
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error || '服务器错误');
+    }
+    const data = await resp.json();
+    return data.result;
+  }
+
+  document.getElementById('yf-btn').addEventListener('click', async () => {
+    const val = document.getElementById('yf-input').value.trim();
+    const out = document.getElementById('yf-output');
+    const btn = document.getElementById('yf-btn');
+    const cp  = document.getElementById('yf-copy');
+
+    if (!val) {
+      out.innerHTML = '<div class="yf-placeholder" style="color:var(--red)">请先输入一段文字！</div>';
+      return;
+    }
+
+    // Loading state
+    btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px"><span class="yf-spin">⏳</span> 丘老师正在措辞…</span>';
+    btn.disabled = true;
+    out.innerHTML = `<div class="yf-placeholder" style="color:var(--text2)">
+      <div style="font-size:20px;margin-bottom:8px">🧮</div>
+      正在以丘成桐的视角重新理解你的文字…
+    </div>`;
+    cp.style.display = 'none';
+
+    try {
+      const result = await yauify(val);
+      out.innerHTML = `<div class="yf-ai-result">${renderYauResult(result)}</div>`;
+      cp.style.display = 'block';
+    } catch (e) {
+      out.innerHTML = `<div class="yf-placeholder" style="color:var(--red)">❌ ${e.message}</div>`;
+    } finally {
+      btn.innerHTML = '⚡ 丘化！';
+      btn.disabled = false;
+      out.scrollTop = 0;
+    }
+  });
+
+  document.getElementById('yf-example').addEventListener('click', () => {
+    document.getElementById('yf-input').value = rand(YEXAMPLES);
+  });
+
+  document.getElementById('yf-clear').addEventListener('click', () => {
+    document.getElementById('yf-input').value = '';
+    document.getElementById('yf-output').innerHTML = '<div class="yf-placeholder">← 在左侧输入文字，点击「丘化！」</div>';
+    document.getElementById('yf-copy').style.display = 'none';
+  });
+
+  document.getElementById('yf-copy').addEventListener('click', function() {
+    const text = document.getElementById('yf-output').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      this.textContent = '✅ 已复制！';
+      setTimeout(() => this.textContent = '📋 复制', 1600);
+    });
+  });
+
+  // ── Nav active on scroll ──
+  const navLinks = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (scrollY >= s.offsetTop - 90) cur = s.id; });
+    navLinks.forEach(a => {
+      const href = a.getAttribute('href').replace('#','');
+      a.classList.toggle('active', href === cur);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>

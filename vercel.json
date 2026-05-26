@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/yauify.py": {
+      "runtime": "python3.12",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    { "source": "/api/yauify", "destination": "/api/yauify.py" }
+  ]
+}
